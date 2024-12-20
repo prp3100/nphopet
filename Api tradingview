@@ -4,8 +4,8 @@ api_url = "https://api.tradingview.com/data"  # ตัวอย่าง URL API
 api_key = "your_api_key"
 
 params = {
-    "symbol": "XAUUSD",  # ทองคำ
-    "interval": "1h",    # Timeframe
+    "symbol": "XAUUSD",  
+    "interval": "1h",    
 }
 
 headers = {"Authorization": f"Bearer {api_key}"}

@@ -1,0 +1,32 @@
+import openai
+
+# ตั้งค่า OpenAI API
+openai.api_key = "your_openai_api_key"
+
+# ข้อมูลตัวอย่าง
+price_data = {
+    "symbol": "XAUUSD",
+    "price": 1925,
+    "rsi": 45,
+    "sma_50": 1900,
+    "sma_200": 1850
+}
+
+# ส่งคำถามไปยัง ChatGPT
+prompt = f"""
+วิเคราะห์ราคาทองคำในตลาดปัจจุบัน:
+- สัญลักษณ์: {price_data['symbol']}
+- ราคาปัจจุบัน: {price_data['price']}
+- RSI: {price_data['rsi']}
+- เส้น SMA 50: {price_data['sma_50']}
+- เส้น SMA 200: {price_data['sma_200']}
+ควรซื้อหรือขาย และเหตุผล?
+"""
+
+response = openai.ChatCompletion.create(
+    model="gpt-4",
+    messages=[{"role": "user", "content": prompt}]
+)
+
+analysis = response['choices'][0]['message']['content']
+print(analysis)
